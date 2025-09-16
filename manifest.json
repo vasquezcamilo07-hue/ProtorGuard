@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ProctorGuard",
+  "version": "1.1.0",
+  "description": "Extensión que bloquea copiar, pegar, clic derecho y registra intentos de trampa durante exámenes en línea.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["http://*/*","https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/Imagen16.png",
+      "48": "icons/Imagen48.png",
+      "128": "icons/Imagen128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/Imagen16.png",
+    "48": "icons/Imagen48.png",
+    "128": "icons/Imagen128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
